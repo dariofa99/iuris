@@ -11,9 +11,9 @@
     });
 
     @if (Session::has('message-information') && config('app.name') != 'ConciliApp')
-        localStorage.removeItem("keyCircularDefensasOficioDos");
+        localStorage.removeItem("keyCircularUrlExpediente");
 
-        var keyCir = localStorage.getItem("keyCircularUrlExpediente");
+        var keyCir = localStorage.getItem("keyCircularVacacionesIURIS");
         $("#modal_t").text("");
         var message = '';
 
@@ -963,115 +963,143 @@
             class: "btn btn-danger",
             id: "btnNotFalse",
             text: "No volver a mostrar",
-            "data-not": "keyCircularUrlExpediente"
+            "data-not": "keyCircularVacacionesIURIS"
         }));
 
         return `
-<div class="iuris-circular">
+<div class="iuris-holiday-circular">
     <div id="modalContentStart" tabindex="-1"></div>
     <div id="modal-announce" class="sr-only" aria-live="assertive" aria-atomic="true">
-        Nueva función para registrar en IURIS el enlace de consulta del expediente judicial.
+        Aviso de pausa de vacaciones en IURIS a partir del 5 de diciembre. Algunos términos quedan suspendidos, con excepciones para correcciones docentes y actas de posesión de Defensas de Oficio.
     </div>
 
-    <header class="iuris-circular-header">
-        <span class="iuris-circular-header-icon" aria-hidden="true">
-            <i class="fas fa-gavel"></i>
-        </span>
-        <div>
-            <span class="iuris-circular-eyebrow">Plataforma IURIS</span>
-            <h2>Enlace de consulta del expediente judicial</h2>
-            <p>Registre en IURIS la URL que le proporcione el despacho judicial.</p>
+    <header class="iuris-holiday-header">
+        <div class="iuris-holiday-snow" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
         </div>
+        <div class="iuris-holiday-header-copy">
+            <span class="iuris-holiday-eyebrow">Plataforma IURIS · Aviso importante</span>
+            <h2>Pausa de vacaciones</h2>
+            <p>Información sobre el conteo de términos y las actividades que deben continuar.</p>
+        </div>
+        <svg class="iuris-holiday-illustration" viewBox="0 0 280 170" role="img" aria-label="Cabaña navideña iluminada entre pinos, sobre un paisaje nevado">
+            <circle cx="230" cy="28" r="12" fill="#f8e9b9"/>
+            <path d="m28 30 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Zm216 31 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5 1.5-4Z" fill="#fff5d8"/>
+
+            <path d="M14 137 37 75l23 62H14Z" fill="#17513f"/>
+            <path d="m21 112 16-26 16 26H21Zm-5 16h42l4 9H12l4-9Z" fill="#236b50"/>
+            <path d="m28 97 9-13 10 16-9-4-5 4-5-3Zm-7 22 16-19 17 24-13-5-7 6-8-6-8 3Z" fill="#f4fbf7"/>
+            <path d="M226 139 248 78l23 61h-45Z" fill="#17513f"/>
+            <path d="m232 114 16-27 16 27h-32Zm-5 15h42l4 9h-50l4-9Z" fill="#236b50"/>
+            <path d="m239 99 9-13 10 16-9-4-5 4-5-3Zm-7 22 16-19 17 24-13-5-7 6-8-6-8 3Z" fill="#f4fbf7"/>
+
+            <path d="M90 143V77l49-34 51 34v66H90Z" fill="#f3dfb7"/>
+            <path d="m79 79 60-43 62 43-8 10-54-37-52 37-8-10Z" fill="#a63b43"/>
+            <path d="m82 77 57-41 58 41" fill="none" stroke="#f7fbf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M162 54V35h15v29" fill="#9d3540"/>
+            <path d="M166 29c-4-7 4-9 1-15m8 16c-4-7 4-9 1-15" fill="none" stroke="#d7e9e2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="M90 79h99v64H90z" fill="#f0d7a7"/>
+            <path d="M104 92h23v24h-23z" fill="#f8ce68" stroke="#8c563c" stroke-width="4"/>
+            <path d="M115.5 92v24m-11.5-12h23" stroke="#8c563c" stroke-width="3"/>
+            <path d="M154 94h22v49h-22z" fill="#754538"/>
+            <circle cx="171" cy="119" r="2" fill="#f5d485"/>
+            <path d="M146 63c5 7 10 7 15 0s10-7 15 0 10 7 15 0" fill="none" stroke="#e9c66e" stroke-width="2"/>
+            <circle cx="150" cy="64" r="3" fill="#e2554f"/>
+            <circle cx="165" cy="63" r="3" fill="#f5d36e"/>
+            <circle cx="180" cy="64" r="3" fill="#77c6a0"/>
+
+            <path d="M0 143c38-11 65 4 101-3 36-8 56 1 86 0 37-2 54-12 93-2v32H0v-27Z" fill="#e7f4f4"/>
+            <path d="M0 151c37-8 65 5 102-1 35-6 59 3 91 0 35-3 57-9 87-3v23H0v-19Z" fill="#fff"/>
+            <path d="M71 151c11-4 18-4 27-1m107 1c10-4 17-4 25-2" fill="none" stroke="#c6e1e3" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="76" cy="136" r="2" fill="#fff"/>
+            <circle cx="205" cy="132" r="2.5" fill="#fff"/>
+        </svg>
+        <span class="iuris-holiday-date">Desde el 5 de diciembre</span>
     </header>
 
-    <section class="iuris-circular-intro">
-        <div class="iuris-circular-intro-icon" aria-hidden="true">
-            <i class="fas fa-info"></i>
-        </div>
+    <section class="iuris-holiday-intro">
+        <span class="iuris-holiday-intro-icon" aria-hidden="true">
+            <i class="fas fa-snowflake"></i>
+        </span>
         <div>
-            <h3>Apreciados estudiantes:</h3>
+            <h3>Apreciados estudiantes, docentes y usuarios:</h3>
             <p>
-                Ahora puede asociar a cada expediente en IURIS el enlace oficial que le entregue
-                el despacho judicial para consultar los documentos disponibles. Así tendrá más
-                fácil acceso a ese recurso desde el expediente correspondiente.
-            </p>
-            <p class="mb-0">
-                Cuando reciba la URL del despacho, ingrésela en el campo habilitado para el enlace
-                de consulta del expediente. Asegúrese de registrarla en el expediente correcto.
+                A partir del <strong>5 de diciembre</strong>, el sistema entra en pausa de vacaciones.
+                Durante este periodo, IURIS suspende el conteo de los términos que se indican a continuación.
             </p>
         </div>
     </section>
 
-    <section class="iuris-circular-deadline" aria-label="Pasos para registrar el enlace de consulta">
-        <div class="iuris-circular-section-heading">
-            <span class="iuris-circular-section-icon" aria-hidden="true">
-                <i class="fas fa-link"></i>
+    <section class="iuris-holiday-paused" aria-labelledby="iuris-holiday-paused-title">
+        <div class="iuris-holiday-section-heading">
+            <span class="iuris-holiday-section-icon" aria-hidden="true">
+                <i class="fas fa-pause-circle"></i>
             </span>
             <div>
-                <h3>Cómo usar esta función</h3>
-                <p>Guarde el enlace para encontrarlo fácilmente cuando consulte el expediente.</p>
+                <h3 id="iuris-holiday-paused-title">¿Qué términos se pausan?</h3>
+                <p>Durante la pausa, estos plazos no avanzan y no se generan ceros por su vencimiento.</p>
             </div>
         </div>
 
-        <ol class="iuris-circular-steps">
+        <ul class="iuris-holiday-list">
             <li>
-                <span class="iuris-circular-step-icon" aria-hidden="true">
-                    <i class="fas fa-landmark"></i>
+                <span class="iuris-holiday-list-icon" aria-hidden="true">
+                    <i class="fas fa-file-alt"></i>
                 </span>
                 <div>
-                    <h4>Solicite o reciba la URL oficial</h4>
-                    <p>Use el enlace de consulta que le suministre el despacho judicial para ese expediente.</p>
-                </div>
-            </li>
-
-            <li>
-                <span class="iuris-circular-step-icon" aria-hidden="true">
-                    <i class="fas fa-folder-open"></i>
-                </span>
-                <div>
-                    <h4>Abra el expediente correspondiente</h4>
-                    <p>Verifique que está en el expediente judicial al que pertenece el enlace.</p>
+                    <h4>Redacción de hechos y respuesta</h4>
+                    <p>El sistema no contará estos días ni asignará una calificación de cero por no completar esta actividad mientras esté vigente la pausa.</p>
                 </div>
             </li>
             <li>
-                <span class="iuris-circular-step-icon" aria-hidden="true">
-                    <i class="fas fa-link"></i>
+                <span class="iuris-holiday-list-icon" aria-hidden="true">
+                    <i class="fas fa-chalkboard-teacher"></i>
                 </span>
                 <div>
-                    <h4>Registre el enlace en IURIS</h4>
-                    <p>Ingrese, en DATOS DEL CASO, apartado RESUMEN, la URL en el campo de enlace de consulta habilitado y guarde los cambios.</p>
-                
-                    <img src="{{ asset('dist/img/update/funcionalidadUrl.png') }}" alt="Guía de registro de enlace" class="img-fluid mt-2" style="max-width: 100%; border-radius: 8px;">
+                    <h4>Plazo de 30 días para cargar actuaciones</h4>
+                    <p>El conteo de los 30 días para subir actuaciones queda suspendido durante este periodo.</p>
                 </div>
             </li>
-        </ol>
-    </section>
-
-    <section class="iuris-circular-warning" role="alert">
-        <span class="iuris-circular-warning-icon" aria-hidden="true">
-            <i class="fas fa-shield-alt"></i>
-        </span>
-        <div>
-            <h3>Use únicamente el enlace oficial</h3>
-            <p>
-                Registre la URL que le proporcione el despacho judicial. El acceso a los documentos
-                puede depender de los permisos o credenciales definidos por ese despacho.
-            </p>
-        </div>
-    </section>
-
-    <section class="iuris-circular-tips">
-        <h3><i class="fas fa-clipboard-check" aria-hidden="true"></i> Antes de guardar</h3>
-        <ul>
-            <li>Copie la dirección completa tal como se la entregó el despacho.</li>
-            <li>Compruebe que está registrándola en el expediente correcto.</li>
-            <li>Si el enlace no permite consultar los documentos, comuníquese con el despacho judicial.</li>
+            <li>
+                <span class="iuris-holiday-list-icon" aria-hidden="true">
+                    <i class="fas fa-calendar-alt"></i>
+                </span>
+                <div>
+                    <h4>Plazo de 20 días para solicitar cierre en casos de asesoría</h4>
+                    <p>El conteo de los 20 días para solicitar el cierre de casos de asesoría queda suspendido durante este periodo.</p>
+                </div>
+            </li>
         </ul>
     </section>
 
-    <footer class="iuris-circular-thanks">
-        <i class="fas fa-check-circle" aria-hidden="true"></i>
-        Esta función facilita el acceso al enlace de consulta asociado a cada expediente.
+    <section class="iuris-holiday-exceptions" role="alert" aria-labelledby="iuris-holiday-exceptions-title">
+        <span class="iuris-holiday-exception-icon" aria-hidden="true">
+            <i class="fas fa-exclamation-circle"></i>
+        </span>
+        <div>
+            <h3 id="iuris-holiday-exceptions-title">Actividades que sí deben realizarse</h3>
+            <p>La pausa no aplica para estas tareas; deben atenderse normalmente:</p>
+            <ul>
+                <li><strong>Solicitudes de corrección impuestas por el docente:</strong> deben realizarse dentro del plazo indicado.</li>
+                <li><strong>Carga del acta de posesión para Defensas de Oficio:</strong> debe completarse; su término no se pausa.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="iuris-holiday-reminder">
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
+        <p>Recuerde que la pausa de vacaciones no significa dejar de estar pendiente de sus casos. Si surge una actividad urgente que requiera atención durante este periodo, corresponde al estudiante valorar su importancia y atenderla oportunamente bajo su responsabilidad.</p>
+    </section>
+
+    <footer class="iuris-holiday-thanks">
+        <span class="iuris-holiday-footer-icon" aria-hidden="true">
+            <i class="fas fa-gift"></i>
+        </span>
+        <div>
+            <strong>¡Feliz Navidad y un próspero Año Nuevo!</strong>
+            <p>Les desea la Administración de los Consultorios Jurídicos y Centro de Conciliación 'Eduardo Alvarado Hurtado'.</p>
+        </div>
     </footer>
 </div>
     `;
